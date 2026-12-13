@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
         <Container className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-muted">Privacy</p>
           <h1 className="mt-3 font-heading text-3xl font-semibold tracking-tight text-text sm:text-4xl">Privacy Policy</h1>
-          <p className="mt-4 text-sm text-muted">Last updated October 13, 2026</p>
+          <p className="mt-4 text-sm text-muted">Last updated December 13, 2026</p>
 
           <div className="mt-8 space-y-8 text-base leading-relaxed text-muted">
             <section aria-labelledby="operator-heading">
@@ -169,7 +169,7 @@ export default function PrivacyPolicyPage() {
             <section aria-labelledby="updates-heading">
               <h2 id="updates-heading" className="font-heading text-xl font-semibold text-text">Policy updates</h2>
               <p className="mt-3">
-                This policy was last updated October 13, 2026. It may be updated when the website or its services change.
+                This policy was last updated December 13, 2026. It may be updated when the website or its services change.
               </p>
             </section>
           </div>
