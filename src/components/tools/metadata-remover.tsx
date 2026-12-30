@@ -7,6 +7,7 @@ import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { Button } from "@/components/ui/button";
 import { detectMetadataFileFormat, formatMetadataFileName, getMetadataImageDimensions, inspectMetadata, MetadataFileError, removeSelectedMetadata, type MetadataInspection } from "@/lib/metadata-remover";
 import { MetadataSelectionGuard } from "@/lib/metadata-remover-operations";
+import { findSourceMentions } from "@/lib/metadata-provenance";
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 const allowedTypes = [
@@ -172,12 +173,19 @@ export function MetadataRemover() {
             <section aria-labelledby="metadata-found-heading">
               <h3 id="metadata-found-heading" className="font-heading text-lg font-semibold text-text">Inspection results</h3>
               <p className="mt-1 text-sm text-muted">Detected file format: <span className="font-semibold text-text">{inspection.format.toUpperCase()}</span></p>
+              <p className="mt-2 text-sm text-muted">Review the readable fields below. Creator, software and digital source values can suggest a source, but they do not prove who made the file.</p>
+              {findSourceMentions(inspection.fields).length > 0 ? (
+                <p className="mt-3 rounded-lg border border-border bg-surface-muted/35 p-3 text-sm text-text">
+                  Source names mentioned in readable metadata: {findSourceMentions(inspection.fields).join(", ")}. These are text matches only. They do not verify origin.
+                </p>
+              ) : null}
               {inspection.fields.length ? (
                 <dl className="mt-3 divide-y divide-border rounded-xl border border-border bg-surface">
                   {inspection.fields.map((field, index) => <div key={`${field.label}-${index}`} className="grid gap-1 px-3 py-3 sm:grid-cols-[minmax(10rem,0.7fr)_1fr] sm:gap-4"><dt className="text-sm font-medium text-text">{field.label}</dt><dd className="break-words text-sm text-muted">{field.value}</dd></div>)}
                 </dl>
               ) : <p className="mt-3 rounded-xl border border-border bg-surface-muted/40 p-4 text-sm text-muted">No readable supported metadata values were found. This does not prove the file contains no metadata or other identifying information.</p>}
               {inspection.c2paMarkerFound ? <p className="mt-3 rounded-lg border border-[#EACB8D] bg-[#FFF9EA] p-3 text-sm text-text">A possible C2PA / Content Credentials marker was found. This tool does not validate, remove, or replace provenance records. They will be preserved where the format processor permits.</p> : null}
+              <p className="mt-3 rounded-lg border border-border bg-surface-muted/35 p-3 text-sm leading-relaxed text-muted">Platforms may use signed Content Credentials, embedded watermarks and creator disclosures. A missing marker cannot establish that a file is human made. This tool cannot verify SynthID or predict an Instagram AI label.</p>
             </section>
 
             {inspection.options.length ? (
