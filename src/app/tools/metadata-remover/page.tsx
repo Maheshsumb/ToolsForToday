@@ -11,7 +11,7 @@ const tool = tools.find((entry) => entry.id === "metadata-remover") as (typeof t
 
 export const metadata: Metadata = createPageMetadata({
   title: "Free Online Metadata Remover for Images & PDFs | ToolsForToday",
-  description: "Remove EXIF data from JPG, PNG and WebP images or clear basic PDF properties such as author and title. Check what was removed in your browser without uploading files.",
+  description: "Inspect EXIF, selected XMP and IPTC source fields, and basic PDF properties. Remove supported metadata locally and review the result.",
   path: "/tools/metadata-remover/",
 });
 

@@ -1,4 +1,5 @@
 import type { PDFDocument } from "@cantoo/pdf-lib";
+import { readIptcHints, readXmpHints } from "./metadata-provenance.ts";
 
 export type MetadataFileFormat = "jpeg" | "png" | "webp" | "pdf";
 
@@ -222,8 +223,14 @@ function inspectJpeg(bytes: Uint8Array): MetadataInspection {
     options.push({ id: "exif", label: "EXIF metadata", description: "Removes the EXIF block, including supported camera details and GPS data." });
     fields.push(...parseExif(bytes.subarray(exif.dataStart + 6, exif.dataEnd)));
   }
-  if (segments.some((segment) => segment.marker === 0xe1 && jpegXmpPayload(bytes, segment))) options.push({ id: "xmp", label: "XMP metadata", description: "Removes standard Adobe XMP packets in JPEG APP1 segments." });
+  for (const segment of segments.filter((item) => item.marker === 0xe1 && jpegXmpPayload(bytes, item))) {
+    options.push({ id: "xmp", label: "XMP metadata", description: "Removes standard Adobe XMP packets in JPEG APP1 segments." });
+    fields.push(...readXmpHints(bytes.subarray(segment.dataStart + 29, segment.dataEnd)));
+  }
   if (segments.some((segment) => segment.marker === 0xed)) options.push({ id: "iptc", label: "IPTC / Photoshop metadata", description: "Removes JPEG APP13 metadata segments." });
+  for (const segment of segments.filter((item) => item.marker === 0xed)) {
+    fields.push(...readIptcHints(bytes.subarray(segment.dataStart, segment.dataEnd)));
+  }
   for (const segment of segments.filter((candidate) => candidate.marker === 0xfe)) {
     const value = readAscii(bytes, segment.dataStart, segment.dataEnd).trim();
     options.push({ id: "jpeg-comment", label: "JPEG comment", description: "Removes a comment segment." });
@@ -294,6 +301,15 @@ function inspectPng(bytes: Uint8Array): MetadataInspection {
     for (const chunk of textChunks) {
       const field = parsePngText(bytes, chunk);
       if (field) fields.push(field);
+      if (chunk.type === "iTXt" && isPngXmp(bytes, chunk)) {
+        const data = bytes.subarray(chunk.dataStart, chunk.dataEnd);
+        const keywordEnd = data.indexOf(0);
+        if (keywordEnd >= 0 && data[keywordEnd + 1] === 0) {
+          const languageEnd = data.indexOf(0, keywordEnd + 3);
+          const translatedEnd = languageEnd >= 0 ? data.indexOf(0, languageEnd + 1) : -1;
+          if (translatedEnd >= 0) fields.push(...readXmpHints(data.subarray(translatedEnd + 1)));
+        }
+      }
     }
   }
   const timestamp = chunks.find((chunk) => chunk.type === "tIME");
@@ -336,6 +352,9 @@ function inspectWebp(bytes: Uint8Array): MetadataInspection {
     fields.push(...parseExif(bytes.subarray(start, exif.dataEnd)));
   }
   if (chunks.some((chunk) => chunk.type === "XMP ")) options.push({ id: "xmp", label: "XMP metadata", description: "Removes the WebP XMP chunk." });
+  for (const chunk of chunks.filter((item) => item.type === "XMP ")) {
+    fields.push(...readXmpHints(bytes.subarray(chunk.dataStart, chunk.dataEnd)));
+  }
   return {
     format: "webp", fields, options,
     c2paMarkerFound: chunks.some((chunk) => ["C2PA", "JUMB"].includes(chunk.type.toUpperCase())) || /c2pa|jumbf/iu.test(ascii.decode(bytes)),
@@ -457,6 +476,11 @@ function removeWebpMetadata(bytes: Uint8Array, selected: ReadonlySet<string>): U
   }
   const output = concatParts(parts);
   new DataView(output.buffer, output.byteOffset + 4, 4).setUint32(0, output.length - 8, true);
+  const extended = webpChunks(output).find((chunk) => chunk.type === "VP8X");
+  if (extended && extended.dataEnd > extended.dataStart) {
+    if (selected.has("exif")) output[extended.dataStart] &= ~0x08;
+    if (selected.has("xmp")) output[extended.dataStart] &= ~0x04;
+  }
   return output;
 }
 

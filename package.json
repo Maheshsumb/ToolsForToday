@@ -19,7 +19,7 @@
     "test:images-to-pdf": "node --experimental-strip-types --test src/lib/images-to-pdf.test.mjs",
     "test:pdf-to-jpg": "node --experimental-strip-types --test src/lib/pdf-to-jpg.test.mjs",
     "test:online-notepad": "node --experimental-strip-types --test src/lib/online-notepad.test.mjs",
-    "test:metadata-remover": "node --experimental-strip-types --test src/lib/metadata-remover.test.mjs",
+    "test:metadata-remover": "node --experimental-strip-types --test src/lib/metadata-remover.test.mjs src/lib/metadata-provenance.test.mjs src/lib/credential-inspection.test.mjs",
     "test:metadata-remover-operations": "node --experimental-strip-types --test src/lib/metadata-remover-operations.test.mjs",
     "test:ai-text-cleaner": "node --experimental-strip-types --test src/lib/ai-text-cleaner.test.mjs",
     "test:analytics": "node --experimental-strip-types --test src/components/analytics/analytics-page.test.mjs",
@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
+    "@contentauth/c2pa-web": "^0.17.5",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/poppins": "^5.3.0",
     "fflate": "^0.8.3",
