@@ -41,7 +41,7 @@ export const tools = [
     icon: "image-compressor",
     availability: "available",
     href: "/tools/image-compressor",
-    relatedToolIds: ["image-resizer-cropper", "image-format-converter"],
+    relatedToolIds: ["image-resizer-cropper", "image-format-converter", "metadata-remover"],
   },
   {
     id: "image-resizer-cropper",
@@ -65,7 +65,7 @@ export const tools = [
     icon: "image-converter",
     availability: "available",
     href: "/tools/image-converter",
-    relatedToolIds: ["images-to-pdf", "image-compressor"],
+    relatedToolIds: ["images-to-pdf", "image-compressor", "metadata-remover"],
   },
   {
     id: "merge-pdf",
@@ -77,7 +77,7 @@ export const tools = [
     icon: "merge-pdf",
     availability: "available",
     href: "/tools/merge-pdf",
-    relatedToolIds: ["split-pdf", "images-to-pdf"],
+    relatedToolIds: ["split-pdf", "images-to-pdf", "metadata-remover"],
   },
   {
     id: "split-pdf",
@@ -101,7 +101,7 @@ export const tools = [
     icon: "images-to-pdf",
     availability: "available",
     href: "/tools/images-to-pdf",
-    relatedToolIds: ["pdf-to-jpg", "merge-pdf"],
+    relatedToolIds: ["pdf-to-jpg", "merge-pdf", "split-pdf"],
   },
   {
     id: "pdf-to-jpg",
@@ -137,6 +137,7 @@ export const tools = [
     icon: "text-counter",
     availability: "available",
     href: "/tools/word-character-counter",
+    relatedToolIds: ["online-notepad", "ai-text-cleaner", "qr-code-generator"],
   },
   {
     id: "percentage-calculator",
@@ -184,7 +185,7 @@ export const tools = [
     icon: "online-notepad",
     availability: "available",
     href: "/tools/online-notepad",
-    relatedToolIds: ["word-character-counter", "ai-text-cleaner"],
+    relatedToolIds: ["word-character-counter", "ai-text-cleaner", "qr-code-generator"],
   },
   {
     id: "metadata-remover",
@@ -196,7 +197,7 @@ export const tools = [
     icon: "metadata-remover",
     availability: "available",
     href: "/tools/metadata-remover",
-    relatedToolIds: ["image-compressor", "image-converter"],
+    relatedToolIds: ["image-compressor", "image-format-converter", "merge-pdf"],
   },
   {
     id: "ai-text-cleaner",
