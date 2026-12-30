@@ -21,6 +21,9 @@ export const ANALYTICS_PAGES = {
   guideMergePdf: { path: "/guides/how-to-merge-pdf-files", title: "How to Merge PDF Files in Order | ToolsForToday" },
   guideImagesToPdf: { path: "/guides/how-to-turn-images-into-pdf", title: "How to Convert Images to PDF | ToolsForToday" },
   guideResizeCrop: { path: "/guides/how-to-resize-and-crop-images", title: "How to Resize and Crop Images | ToolsForToday" },
+  guidePhotoMetadata: { path: "/guides/how-to-remove-photo-metadata", title: "How to Remove EXIF Data From Photos | ToolsForToday" },
+  guideExtractPdf: { path: "/guides/how-to-extract-pages-from-pdf", title: "How to Extract Pages From a PDF | ToolsForToday" },
+  guidePdfJpg: { path: "/guides/how-to-save-pdf-page-as-jpg", title: "How to Save a PDF Page as a JPG | ToolsForToday" },
   guidePercentageChange: { path: "/guides/how-to-calculate-percentage-change", title: "How to Calculate Percentage Change | ToolsForToday" },
   notFound: { path: "/404", title: "ToolsForToday | Page not found" },
 } as const;

@@ -248,6 +248,9 @@ test("Guides use fixed sanitized Analytics routes", () => {
     ["guideMergePdf", "/guides/how-to-merge-pdf-files", "How to Merge PDF Files in Order | ToolsForToday"],
     ["guideImagesToPdf", "/guides/how-to-turn-images-into-pdf", "How to Convert Images to PDF | ToolsForToday"],
     ["guideResizeCrop", "/guides/how-to-resize-and-crop-images", "How to Resize and Crop Images | ToolsForToday"],
+    ["guidePhotoMetadata", "/guides/how-to-remove-photo-metadata", "How to Remove EXIF Data From Photos | ToolsForToday"],
+    ["guideExtractPdf", "/guides/how-to-extract-pages-from-pdf", "How to Extract Pages From a PDF | ToolsForToday"],
+    ["guidePdfJpg", "/guides/how-to-save-pdf-page-as-jpg", "How to Save a PDF Page as a JPG | ToolsForToday"],
     ["guidePercentageChange", "/guides/how-to-calculate-percentage-change", "How to Calculate Percentage Change | ToolsForToday"],
   ];
 

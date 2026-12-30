@@ -1,5 +1,7 @@
 # Organic Search Monitoring
 
+The table below records the original Stage 06A baseline. For the current December 2026 baseline and the combined Stage 08C–08F release review, use [Stage 08G search monitoring](STAGE-08G-SEARCH-MONITORING.md). The historical statements below describe what was known in October 2026; they do not describe the current production site.
+
 Use this sheet as a manual record of measured values. Record the source and date range with every measurement. Write `UNKNOWN` or `NOT YET AVAILABLE` rather than estimating.
 
 ## Baseline context

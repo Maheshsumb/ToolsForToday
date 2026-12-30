@@ -11,7 +11,7 @@ const tool = tools.find((entry) => entry.id === "images-to-pdf") as (typeof tool
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Images to PDF Converter – JPG, PNG & WebP | ToolsForToday',
-  description: 'Arrange JPG, PNG or WebP images, choose PDF page settings, and create a PDF in your browser.',
+  description: 'Combine up to 20 JPG, PNG or WebP images into one PDF in your browser. Reorder pages, choose A4 or US Letter, and download without uploading your photos.',
   path: "/tools/images-to-pdf/",
 });
 
@@ -24,8 +24,8 @@ export default function ImagesToPdfPage() {
 
         <section aria-labelledby="images-to-pdf-guide-heading" className="mt-10 space-y-5">
           <article className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
-            <h2 id="images-to-pdf-guide-heading" className="font-heading text-xl font-semibold text-text">How images become PDF pages</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Each accepted image creates one PDF page in the order shown above the settings. Move images with the keyboard-accessible buttons before converting. A4 and US Letter use fixed page dimensions; Auto / Fit to Image makes each page from its decoded pixel dimensions at 72 PDF points per 96 pixels. Auto pages can therefore have different dimensions. At 96 PPI, one inch is 96 image pixels or 72 PDF points, but the actual printed size depends on the page settings and the image&apos;s resolution.</p>
+            <h2 id="images-to-pdf-guide-heading" className="font-heading text-xl font-semibold text-text">How to combine multiple images into one PDF</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">For a three-page application, place the cover letter first, followed by the two scans. You can mix JPG, PNG and WebP files. Each image becomes one page. For three matching portrait pages, choose A4 or US Letter and set the orientation to Portrait. Choose Auto / Fit to Image instead if you want each page to follow the dimensions of its image.</p>
           </article>
           <div className="grid gap-5 lg:grid-cols-2">
             <article className="rounded-2xl border border-border bg-surface p-5 sm:p-6"><h2 className="font-heading text-lg font-semibold text-text">Orientation, margins, and fitting</h2><p className="mt-2 text-sm leading-relaxed text-muted">Auto orientation chooses portrait or landscape separately for each image. Portrait or Landscape applies that page direction to every image. The Fit / contain placement uses the smaller of the available-width-to-image-width and available-height-to-image-height ratios, centers the result, preserves its aspect ratio, and does not crop. None, Small (18 points), and Medium (36 points) margins are applied on every side.</p></article>
@@ -49,6 +49,7 @@ export default function ImagesToPdfPage() {
             "The converter fits and centers images without cropping. PDF output size is not guaranteed to be smaller, and image conversion does not increase resolution or print quality.",
           ]}
           faqs={[
+            { question: "Can I combine more than 20 photos?", answer: <>Convert each batch of up to 20 images separately, keeping within the file and pixel limits. Then use <a className="underline underline-offset-4" href="/tools/merge-pdf/">Merge PDF</a> to join the PDFs in order if they fit its limits.</> },
             { question: "Can I change the order of the pages?", answer: "Yes. Use the Move Up and Move Down buttons beside each image. The displayed order is the generated PDF page order." },
             { question: "What does Auto / Fit to Image mean?", answer: "Each page uses the decoded image dimensions at 72 PDF points per 96 pixels. The resulting pages can have different dimensions." },
             { question: "Are transparent areas preserved?", answer: "PNG is embedded with alpha, and WebP is converted to PNG in the browser. The PDF retains supported transparency; PDF viewers commonly show transparent areas against white." },

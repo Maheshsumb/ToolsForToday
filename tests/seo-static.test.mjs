@@ -9,7 +9,7 @@ const pages = [
   { route: "/", file: "index.html", title: "ToolsForToday – Free Online PDF, Image & Utility Tools" },
   { route: "/tools/word-character-counter/", file: "tools/word-character-counter/index.html", title: "Word Counter & Character Counter Online | ToolsForToday" },
   { route: "/tools/online-notepad/", file: "tools/online-notepad/index.html", title: "Free Online Notepad — Write, Save & Download Notes | ToolsForToday" },
-  { route: "/tools/metadata-remover/", file: "tools/metadata-remover/index.html", title: "Free Image & File Metadata Remover | ToolsForToday" },
+  { route: "/tools/metadata-remover/", file: "tools/metadata-remover/index.html", title: "Free Online Metadata Remover for Images & PDFs | ToolsForToday" },
   { route: "/tools/ai-text-cleaner/", file: "tools/ai-text-cleaner/index.html", title: "Free AI Text Cleaner — Clean Copied Text & Formatting | ToolsForToday" },
   { route: "/tools/percentage-calculator/", file: "tools/percentage-calculator/index.html", title: "Percentage Calculator – Percent & Change | ToolsForToday" },
   { route: "/tools/unit-converter/", file: "tools/unit-converter/index.html", title: "Unit Converter – Length, Mass & More | ToolsForToday" },
@@ -28,6 +28,9 @@ const pages = [
   { route: "/guides/how-to-merge-pdf-files/", file: "guides/how-to-merge-pdf-files/index.html", title: "How to Merge PDF Files in Order | ToolsForToday" },
   { route: "/guides/how-to-turn-images-into-pdf/", file: "guides/how-to-turn-images-into-pdf/index.html", title: "How to Convert Images to PDF | ToolsForToday" },
   { route: "/guides/how-to-resize-and-crop-images/", file: "guides/how-to-resize-and-crop-images/index.html", title: "How to Resize and Crop Images | ToolsForToday" },
+  { route: "/guides/how-to-remove-photo-metadata/", file: "guides/how-to-remove-photo-metadata/index.html", title: "How to Remove EXIF Data From Photos | ToolsForToday" },
+  { route: "/guides/how-to-extract-pages-from-pdf/", file: "guides/how-to-extract-pages-from-pdf/index.html", title: "How to Extract Pages From a PDF | ToolsForToday" },
+  { route: "/guides/how-to-save-pdf-page-as-jpg/", file: "guides/how-to-save-pdf-page-as-jpg/index.html", title: "How to Save a PDF Page as a JPG | ToolsForToday" },
   { route: "/guides/how-to-calculate-percentage-change/", file: "guides/how-to-calculate-percentage-change/index.html", title: "How to Calculate Percentage Change | ToolsForToday" },
 ];
 
@@ -79,7 +82,7 @@ test("custom 404 remains non-indexable with the expected not-found content", asy
 
 test("guides are visible, indexable static articles with canonical metadata and accessible structure", async () => {
   const guidePages = pages.filter(({ route }) => route.startsWith("/guides/"));
-  assert.equal(guidePages.length, 6, "one hub plus five published guide routes");
+  assert.equal(guidePages.length, 9, "one hub plus eight published guide routes");
   const descriptions = new Set();
 
   for (const page of guidePages) {
@@ -128,6 +131,9 @@ test("guides hub, tool pages, and related guide links use only published routes"
     ["merge-pdf/index.html", "/guides/how-to-merge-pdf-files/"],
     ["images-to-pdf/index.html", "/guides/how-to-turn-images-into-pdf/"],
     ["image-resizer-cropper/index.html", "/guides/how-to-resize-and-crop-images/"],
+    ["metadata-remover/index.html", "/guides/how-to-remove-photo-metadata/"],
+    ["split-pdf/index.html", "/guides/how-to-extract-pages-from-pdf/"],
+    ["pdf-to-jpg/index.html", "/guides/how-to-save-pdf-page-as-jpg/"],
     ["percentage-calculator/index.html", "/guides/how-to-calculate-percentage-change/"],
   ];
   for (const [file, route] of toolGuidePairs) {
@@ -144,10 +150,10 @@ test("guides hub, tool pages, and related guide links use only published routes"
   }
 });
 
-test("static sitemap contains all 15 tool pages and exactly six published guide URLs", async () => {
+test("static sitemap contains all 15 tool pages and exactly eight published guide URLs", async () => {
   const sitemap = await htmlFor("sitemap.xml");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
-  assert.equal(urls.length, 23, "17 tool and policy pages plus Guides hub and five guides");
+  assert.equal(urls.length, 26, "home, 15 tools, privacy, Guides hub and eight guides");
   assert.equal(new Set(urls).size, urls.length, "no duplicate URLs");
   for (const page of pages) assert.ok(urls.includes(`${origin}${page.route}`), `sitemap includes ${page.route}`);
   assert.ok(urls.every((url) => url.startsWith(`${origin}/`)), "sitemap uses HTTPS apex URLs only");
@@ -167,13 +173,13 @@ test("homepage describes all 15 available tools and categories truthfully", asyn
   assert.equal(new Set(toolHrefs).size, 15);
 });
 
-test("sitemap lists exactly the 23 canonical content pages without generated dates", async () => {
+test("sitemap lists exactly the 26 canonical content pages without generated dates", async () => {
   const xml = await readFile(path.join(output, "sitemap.xml"), "utf8");
   assert.match(xml, /^<\?xml/);
   assert.match(xml, /<urlset[^>]+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 23);
-  assert.equal(new Set(urls).size, 23);
+  assert.equal(urls.length, 26);
+  assert.equal(new Set(urls).size, 26);
   assert.deepEqual(new Set(urls), new Set(pages.map((page) => `${origin}${page.route}`)));
   assert.ok(urls.every((url) => url.endsWith("/")), "sitemap URLs must use trailing slashes");
   const sitemapLocations = urls.join("\n");

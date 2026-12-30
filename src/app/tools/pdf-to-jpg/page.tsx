@@ -3,6 +3,7 @@ import { createPageMetadata } from "@/lib/seo-metadata";
 import { AnalyticsPageView } from "@/components/analytics/analytics-consent";
 import { PdfToJpgTool } from "@/components/tools/pdf-to-jpg";
 import { ToolHelpSection } from "@/components/tools/tool-help-section";
+import { ToolGuideLink } from "@/components/guides/tool-guide-link";
 import { ToolPageShell } from "@/components/tools/tool-page-shell";
 import { tools } from "@/config/tools";
 
@@ -66,6 +67,7 @@ export default function PdfToJpgPage() {
             { question: "Are my PDF pages uploaded?", answer: "No. The document is read and rendered locally in your browser. PDF bytes, filenames, page selections, generated images, and ZIP contents are not sent to the ToolsForToday application server or added to the site's manual Analytics page views." },
           ]}
         />
+        <ToolGuideLink href="/guides/how-to-save-pdf-page-as-jpg/" title="How to Save a PDF Page as a JPG" />
       </ToolPageShell>
     </>
   );

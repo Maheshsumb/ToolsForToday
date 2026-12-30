@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo-metadata";
 import { AnalyticsPageView } from "@/components/analytics/analytics-consent";
 import { SplitPdfTool } from "@/components/tools/split-pdf";
+import { ToolGuideLink } from "@/components/guides/tool-guide-link";
 import { ToolPageShell } from "@/components/tools/tool-page-shell";
 import { tools } from "@/config/tools";
 
@@ -33,7 +34,7 @@ export default function SplitPdfPage() {
           <div className="grid gap-5 lg:grid-cols-2">
             <article className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
               <h2 className="font-heading text-lg font-semibold text-text">Page ranges and order</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">Page numbers start at 1, matching the labels readers see in a PDF. Enter examples such as 1, 1-3, 1,3,5, or 1-3,6,8-10. Ranges include both endpoints. The order you type determines the output order, so 5,2-3 creates pages 5, 2, then 3. Repeated and overlapping selections are rejected instead of silently removed.</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">Count from the first page of the file, including any cover. Printed page numbers and custom page labels may differ. Enter examples such as 1, 1-3, 1,3,5, or 1-3,6,8-10. Ranges include both endpoints. The order you type determines the output order, so 5,2-3 creates pages 5, 2, then 3. Repeated and overlapping selections are rejected instead of silently removed.</p>
             </article>
             <article className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
               <h2 className="font-heading text-lg font-semibold text-text">Page size and orientation</h2>
@@ -71,6 +72,7 @@ export default function SplitPdfPage() {
             </div>
           </article>
         </section>
+        <ToolGuideLink href="/guides/how-to-extract-pages-from-pdf/" title="How to Extract Pages From a PDF" />
       </ToolPageShell>
     </>
   );
