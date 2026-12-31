@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 const benefits = [
   {
     title: "Free everyday utilities",
-    description: "Use 15 browser-based tools across five practical categories without creating an account.",
+    description: "Use 16 browser-based tools across five practical categories without creating an account.",
     icon: <path d="M12 2.8v18.4M17 6.2H9.5a3.2 3.2 0 0 0 0 6.4h5a3.2 3.2 0 0 1 0 6.4H6.8" />,
     tone: "bg-[#FFF1EB] text-[#B84222]",
   },
@@ -35,7 +35,7 @@ export function BenefitsSection() {
         <SectionHeading
           id="benefits-heading"
           title="Useful tools, without the fuss"
-          description="ToolsForToday brings 15 practical browser-based tools together for everyday tasks."
+          description="ToolsForToday brings 16 practical browser-based tools together for everyday tasks."
         />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
           {benefits.map((benefit) => (

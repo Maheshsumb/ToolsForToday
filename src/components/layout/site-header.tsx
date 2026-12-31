@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MobileNavigation } from "@/components/layout/mobile-navigation";
 import { Container } from "@/components/ui/container";
 import { NavigationLink } from "@/components/ui/navigation-link";
+import { GithubLink } from "@/components/layout/github-links";
 
 export function SiteHeader() {
   return (
@@ -31,6 +32,7 @@ export function SiteHeader() {
         <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
           <NavigationLink href="/">Home</NavigationLink>
           <NavigationLink href="/guides/">Guides</NavigationLink>
+          <GithubLink variant="button" />
         </nav>
         <MobileNavigation />
       </Container>

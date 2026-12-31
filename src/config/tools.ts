@@ -1,6 +1,7 @@
 export type ToolCategory = "image" | "pdf" | "utility" | "text" | "privacy";
 export type ToolAvailability = "coming-soon" | "available";
 export type ToolIcon =
+  | "pdf-compressor"
   | "image-compressor"
   | "image-resizer"
   | "image-converter"
@@ -31,6 +32,13 @@ export interface ToolDefinition {
 }
 
 export const tools = [
+  {
+    id: "pdf-compressor", slug: "pdf-compressor", title: "PDF Compressor", category: "pdf",
+    description: "Reduce PDF file size in your browser with a text-preserving rewrite or image-based compression. Compare sizes before downloading.",
+    searchKeywords: ["compress pdf", "reduce pdf size", "shrink pdf", "pdf optimizer"],
+    icon: "pdf-compressor", availability: "available", href: "/tools/pdf-compressor",
+    relatedToolIds: ["merge-pdf", "split-pdf", "pdf-to-jpg"],
+  },
   {
     id: "image-compressor",
     slug: "image-compressor",

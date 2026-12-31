@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NavigationLink } from "@/components/ui/navigation-link";
+import { GithubLink, ContributionLink } from "@/components/layout/github-links";
 
 export function MobileNavigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -59,6 +60,7 @@ export function MobileNavigation() {
       >
         <NavigationLink href="/" onClick={handleNavigate} className="w-full px-3">Home</NavigationLink>
         <NavigationLink href="/guides/" onClick={handleNavigate} className="w-full px-3">Guides</NavigationLink>
+        <div className="flex flex-col px-3"><GithubLink /><ContributionLink /></div>
       </nav>
     </div>
   );

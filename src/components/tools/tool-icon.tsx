@@ -18,6 +18,8 @@ export function ToolIcon({ name, className = "" }: ToolIconProps) {
   };
 
   switch (name) {
+    case "pdf-compressor":
+      return <svg {...common}><path d="M6 3h8l5 5v12H6zM14 3v5h5M9 12h6m-6 4h6" /><path d="m2 9 3 3-3 3m20-6-3 3 3 3" /></svg>;
     case "image-compressor":
       return <svg {...common}><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z" /><circle cx="9" cy="9" r="1.5" /><path d="m20 15-4.3-4.3L8 18.5M3 12H1m4-8L3.5 2.5M12 3V1m8 4 1.5-1.5" /></svg>;
     case "image-resizer":

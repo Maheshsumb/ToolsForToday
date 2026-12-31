@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test:pdf-compressor": "node --experimental-strip-types --test src/lib/pdf-compression.test.mjs",
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",

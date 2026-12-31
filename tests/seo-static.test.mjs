@@ -6,6 +6,7 @@ import test from "node:test";
 const output = path.resolve("out");
 const origin = "https://toolsfortoday.online";
 const pages = [
+  { route: "/tools/pdf-compressor/", file: "tools/pdf-compressor/index.html", title: "PDF Compressor – Reduce PDF File Size | ToolsForToday" },
   { route: "/", file: "index.html", title: "ToolsForToday – Free Online PDF, Image & Utility Tools" },
   { route: "/tools/word-character-counter/", file: "tools/word-character-counter/index.html", title: "Word Counter & Character Counter Online | ToolsForToday" },
   { route: "/tools/online-notepad/", file: "tools/online-notepad/index.html", title: "Free Online Notepad — Write, Save & Download Notes | ToolsForToday" },
@@ -150,10 +151,10 @@ test("guides hub, tool pages, and related guide links use only published routes"
   }
 });
 
-test("static sitemap contains all 15 tool pages and exactly eight published guide URLs", async () => {
+test("static sitemap contains all 16 tool pages and exactly eight published guide URLs", async () => {
   const sitemap = await htmlFor("sitemap.xml");
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
-  assert.equal(urls.length, 26, "home, 15 tools, privacy, Guides hub and eight guides");
+  assert.equal(urls.length, 27, "home, 16 tools, privacy, Guides hub and eight guides");
   assert.equal(new Set(urls).size, urls.length, "no duplicate URLs");
   for (const page of pages) assert.ok(urls.includes(`${origin}${page.route}`), `sitemap includes ${page.route}`);
   assert.ok(urls.every((url) => url.startsWith(`${origin}/`)), "sitemap uses HTTPS apex URLs only");
@@ -161,25 +162,25 @@ test("static sitemap contains all 15 tool pages and exactly eight published guid
   assert.ok(!urls.some((url) => /localhost|pages\.dev|preview|draft/i.test(url)), "no development or preview URL");
 });
 
-test("homepage describes all 15 available tools and categories truthfully", async () => {
+test("homepage describes all 16 available tools and categories truthfully", async () => {
   const html = await htmlFor("index.html");
   const catalogue = html.match(/<section id="tools"[\s\S]*?<\/section>/)?.[0] ?? "";
-  assert.match(html, /15 available tools/);
+  assert.match(html, /16(?:<!-- -->)? tools available|all 16 available tools/);
   assert.match(html, /five useful categories/);
   assert.doesNotMatch(html, /planned collection|eight available tools|four more tools are in development|being built/i);
-  assert.equal((catalogue.match(/>Available<\/span>/g) ?? []).length, 15);
+  assert.equal((catalogue.match(/>Available<\/span>/g) ?? []).length, 16);
   assert.equal((catalogue.match(/>Coming Soon<\/span>/g) ?? []).length, 0);
   const toolHrefs = [...catalogue.matchAll(/href="(\/tools\/[a-z0-9-]+\/)"/g)].map((match) => match[1]);
-  assert.equal(new Set(toolHrefs).size, 15);
+  assert.equal(new Set(toolHrefs).size, 16);
 });
 
-test("sitemap lists exactly the 26 canonical content pages without generated dates", async () => {
+test("sitemap lists exactly the 27 canonical content pages without generated dates", async () => {
   const xml = await readFile(path.join(output, "sitemap.xml"), "utf8");
   assert.match(xml, /^<\?xml/);
   assert.match(xml, /<urlset[^>]+xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-  assert.equal(urls.length, 26);
-  assert.equal(new Set(urls).size, 26);
+  assert.equal(urls.length, 27);
+  assert.equal(new Set(urls).size, 27);
   assert.deepEqual(new Set(urls), new Set(pages.map((page) => `${origin}${page.route}`)));
   assert.ok(urls.every((url) => url.endsWith("/")), "sitemap URLs must use trailing slashes");
   const sitemapLocations = urls.join("\n");

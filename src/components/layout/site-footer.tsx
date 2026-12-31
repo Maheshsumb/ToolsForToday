@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnalyticsSettingsButton } from "@/components/analytics/analytics-consent";
 import { Container } from "@/components/ui/container";
+import { GithubLink, ContributionLink } from "@/components/layout/github-links";
 
 export function SiteFooter() {
   return (
@@ -20,6 +21,8 @@ export function SiteFooter() {
             <Link href="/guides/" className="inline-flex min-h-11 items-center rounded-md text-sm font-medium text-muted hover:text-text hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring">Guides</Link>
             <Link href="/privacy-policy" className="inline-flex min-h-11 items-center rounded-md text-sm font-medium text-muted hover:text-text hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring">Privacy Policy</Link>
             <AnalyticsSettingsButton />
+            <GithubLink />
+            <ContributionLink />
           </nav>
           <p className="text-sm text-muted">Copyright {new Date().getFullYear()} ToolsForToday</p>
         </div>
