@@ -46,6 +46,7 @@ jobs:
           npm run test:image-resizer
           npm run test:image-converter
           npm run test:merge-pdf
+          npm run test:pdf-compressor
           npm run test:split-pdf
           npm run test:images-to-pdf
           npm run test:pdf-to-jpg

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { guides, type Guide, type GuideSlug } from "@/content/guides";
 import { Container } from "@/components/ui/container";
 import { StructuredData } from "@/components/seo/structured-data";
+import { ContributionLink } from "@/components/layout/github-links";
 
 const siteOrigin = "https://toolsfortoday.online";
 
@@ -100,6 +101,7 @@ export function GuideArticle({ guide }: Readonly<{ guide: Guide }>) {
             </div>
 
             {relatedGuides.length > 0 ? <aside aria-labelledby="related-guides-heading" className="mt-10 border-t border-border pt-7"><h2 id="related-guides-heading" className="font-heading text-xl font-semibold text-text">Related guides</h2><ul className="mt-3 grid gap-3 sm:grid-cols-2">{relatedGuides.map((related) => <li key={related.slug}><Link href={`/guides/${related.slug}/`} className="block rounded-xl border border-border bg-surface p-4 font-medium text-text underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">{related.title}</Link></li>)}</ul><p className="mt-5 text-sm"><Link href="/guides/" className="font-medium text-text underline underline-offset-4 hover:text-[#14536C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">Browse all guides</Link></p></aside> : null}
+            <div className="border-t border-border pt-3"><ContributionLink /></div>
           </article>
         </Container>
       </main>

@@ -6,6 +6,7 @@ import { ToolIcon } from "@/components/tools/tool-icon";
 import { Container } from "@/components/ui/container";
 import { RelatedTools } from "@/components/tools/related-tools";
 import { StructuredData } from "@/components/seo/structured-data";
+import { ContributionLink } from "@/components/layout/github-links";
 
 interface ToolPageShellProps {
   tool: ToolDefinition;
@@ -57,6 +58,7 @@ export function ToolPageShell({ tool, children, showRelatedTools = true }: ToolP
         </header>
 
         {children}
+        <div className="mt-8 border-t border-border pt-3"><ContributionLink /></div>
         {showRelatedTools ? <RelatedTools currentToolId={tool.id} /> : null}
         </Container>
       </main>

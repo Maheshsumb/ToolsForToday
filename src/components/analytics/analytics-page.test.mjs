@@ -93,6 +93,7 @@ test("Image Compressor uses a fixed sanitized route and title without file detai
 
 test("new browser tools use fixed sanitized Analytics routes", () => {
   const cases = [
+    ["pdfCompressor", "/tools/pdf-compressor", "PDF Compressor | ToolsForToday"],
     ["onlineNotepad", "/tools/online-notepad", "Online Notepad | ToolsForToday"],
     ["metadataRemover", "/tools/metadata-remover", "Image & File Metadata Remover | ToolsForToday"],
     ["aiTextCleaner", "/tools/ai-text-cleaner", "AI Text Cleaner | ToolsForToday"],

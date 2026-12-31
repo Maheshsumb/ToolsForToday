@@ -1,4 +1,5 @@
 export const ANALYTICS_PAGES = {
+  pdfCompressor: { path: "/tools/pdf-compressor", title: "PDF Compressor | ToolsForToday" },
   home: { path: "/", title: "ToolsForToday | Home" },
   wordCharacterCounter: { path: "/tools/word-character-counter", title: "Word & Character Counter | ToolsForToday" },
   percentageCalculator: { path: "/tools/percentage-calculator", title: "Percentage Calculator | ToolsForToday" },
